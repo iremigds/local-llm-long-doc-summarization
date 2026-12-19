@@ -1,0 +1,147 @@
+{
+  "env": {
+    "model": "llama3.2:3b",
+    "quantization": "Q4_K_M",
+    "parameter_size": "3.2B",
+    "ollama_version": "0.40.22",
+    "num_ctx": 2048,
+    "seed": 42,
+    "temperature": 0.0,
+    "num_predict": 400
+  },
+  "doc_tokens": 5213,
+  "chunk_size": 600,
+  "n_chunks": 11,
+  "chunk_tokens": [
+    535,
+    595,
+    506,
+    462,
+    366,
+    358,
+    504,
+    453,
+    546,
+    523,
+    360
+  ],
+  "map_outputs": [
+    {
+      "text": "Planning low-cost motions for high-DoF robots is a fundamental area of research in robotics. Graph-based planners require a priori discretization of the configuration space, while sampling-based planners, such as PRM and RRT, incrementally sample the space to construct a discrete approximation. However, the quality of the solution depends on the resolution of the discretization and the connectivity of the sampled approximation. Sampling-based planners require a user-defined connectivity metric, and using bounds for almost-sure connectivity has practical tradeoffs. Recent work, such as VAMP, has improved the efficiency of edge evaluations, reducing computational costs and accelerating solution times.",
+      "raw": "Here is a concise summary of the text:\n\nPlanning low-cost motions for high-DoF robots is a fundamental area of research in robotics. Graph-based planners require a priori discretization of the configuration space, while sampling-based planners, such as PRM and RRT, incrementally sample the space to construct a discrete approximation. However, the quality of the solution depends on the resolution of the discretization and the connectivity of the sampled approximation. Sampling-based planners require a user-defined connectivity metric, and using bounds for almost-sure connectivity has practical tradeoffs. Recent work, such as VAMP, has improved the efficiency of edge evaluations, reducing computational costs and accelerating solution times.",
+      "prompt_tokens": 617,
+      "output_tokens": 137,
+      "seconds": 5.7
+    },
+    {
+      "text": "The original VAMP work did not address ASAO motion planning, but a new algorithm, FCIT*, has been developed to accelerate motion planning in fully connected graphs. FCIT* uses SIMD parallelism and a distributed edge queue to reduce edge evaluation cost, allowing it to build an approximation with maximum connectivity. This approach improves convergence and removes the need for costly nearest-neighbours structures. FCIT* was tested on the MBM dataset and found better solutions faster than all tested non-VAMP ASAO algorithms and solved more problems with better solutions than all tested VAMP ASAO algorithms.",
+      "raw": "Here is a concise summary of the text:\n\nThe original VAMP work did not address ASAO motion planning, but a new algorithm, FCIT*, has been developed to accelerate motion planning in fully connected graphs. FCIT* uses SIMD parallelism and a distributed edge queue to reduce edge evaluation cost, allowing it to build an approximation with maximum connectivity. This approach improves convergence and removes the need for costly nearest-neighbours structures. FCIT* was tested on the MBM dataset and found better solutions faster than all tested non-VAMP ASAO algorithms and solved more problems with better solutions than all tested VAMP ASAO algorithms.",
+      "prompt_tokens": 677,
+      "output_tokens": 126,
+      "seconds": 5.25
+    },
+    {
+      "text": "ASAO planners like RRT*, BIT*, and others can find initial solutions quickly and iteratively improve them as the approximation resolution increases. Planners like ABIT*, GBIT*, and G-RRT* use a greedy heuristic search to find an initial solution faster. Lazy bidirectional ASAO planners like AIT* use a reverse search to calculate a heuristic, reducing edge evaluations. Reducing edge evaluations can be done by considering fewer outgoing edges per vertex, but this may lead to lower-quality solutions. Graph-based searches like PEA* and EPEA* can expand a vertex several times when searching an approximation.",
+      "raw": "Here is a concise summary of the text:\n\nASAO planners like RRT*, BIT*, and others can find initial solutions quickly and iteratively improve them as the approximation resolution increases. Planners like ABIT*, GBIT*, and G-RRT* use a greedy heuristic search to find an initial solution faster. Lazy bidirectional ASAO planners like AIT* use a reverse search to calculate a heuristic, reducing edge evaluations. Reducing edge evaluations can be done by considering fewer outgoing edges per vertex, but this may lead to lower-quality solutions. Graph-based searches like PEA* and EPEA* can expand a vertex several times when searching an approximation.",
+      "prompt_tokens": 588,
+      "output_tokens": 133,
+      "seconds": 5.22
+    },
+    {
+      "text": "FCIT* is an algorithm that extends BIT* by leveraging hardware-accelerated parallelized edge validation. It builds and searches a fully connected approximation of the continuous search space, unlike BIT*, which relies on a sparsely connected approximation. This approach allows FCIT* to make complete use of all placed samples and potentially find a higher quality solution. FCIT* orders its search by potential solution quality and distributes its ordered queue across local queues stored by each vertex. This results in a more efficient search compared to BIT*.",
+      "raw": "Here is a concise summary of the text:\n\nFCIT* is an algorithm that extends BIT* by leveraging hardware-accelerated parallelized edge validation. It builds and searches a fully connected approximation of the continuous search space, unlike BIT*, which relies on a sparsely connected approximation. This approach allows FCIT* to make complete use of all placed samples and potentially find a higher quality solution. FCIT* orders its search by potential solution quality and distributes its ordered queue across local queues stored by each vertex. This results in a more efficient search compared to BIT*.",
+      "prompt_tokens": 545,
+      "output_tokens": 115,
+      "seconds": 4.93
+    },
+    {
+      "text": "The search space is denoted as X, and the valid and invalid subsets are X_valid and X_invalid, respectively. A tree T is constructed from the sampled valid states, with vertices representing states and edges connecting parent and child states. The planner tracks invalidated edges and maintains a queue of open edges. Each vertex has a local outgoing edge queue, and two functions, p(x) and g_T(x), calculate the parent and cost-to-come from the start state through the tree. The functions return infinity if a state is not in the tree.",
+      "raw": "Here is a concise summary of the text:\n\nThe search space is denoted as X, and the valid and invalid subsets are X_valid and X_invalid, respectively. A tree T is constructed from the sampled valid states, with vertices representing states and edges connecting parent and child states. The planner tracks invalidated edges and maintains a queue of open edges. Each vertex has a local outgoing edge queue, and two functions, p(x) and g_T(x), calculate the parent and cost-to-come from the start state through the tree. The functions return infinity if a state is not in the tree.",
+      "prompt_tokens": 448,
+      "output_tokens": 120,
+      "seconds": 4.39
+    },
+    {
+      "text": "There is no text to summarize. The provided text appears to be an introduction to a section of a document, but it does not contain any specific information to summarize.",
+      "raw": "There is no text to summarize. The provided text appears to be an introduction to a section of a document, but it does not contain any specific information to summarize.",
+      "prompt_tokens": 441,
+      "output_tokens": 34,
+      "seconds": 2.09
+    },
+    {
+      "text": "FCIT* uses a sorted open queue of edges, Q_{open}, to be expanded, which is distributed among vertices to reduce sorting time. Each vertex has a local queue of outgoing edges, Q_{local}(x), sorted by an admissible heuristic estimate. The open queue is populated with the most promising edge from each vertex's local queue. This approach reduces the worst-case size of the open queue from |X_{smpl}|^{2} to |X_{smpl}|. By distributing the open edges among vertices, the computational cost of sorting the open queue is reduced.",
+      "raw": "Here is a concise summary of the text:\n\nFCIT* uses a sorted open queue of edges, Q_{open}, to be expanded, which is distributed among vertices to reduce sorting time. Each vertex has a local queue of outgoing edges, Q_{local}(x), sorted by an admissible heuristic estimate. The open queue is populated with the most promising edge from each vertex's local queue. This approach reduces the worst-case size of the open queue from |X_{smpl}|^{2} to |X_{smpl}|. By distributing the open edges among vertices, the computational cost of sorting the open queue is reduced.",
+      "prompt_tokens": 587,
+      "output_tokens": 128,
+      "seconds": 5.0
+    },
+    {
+      "text": "FCIT* is a sampling-based planner that iterates over all sampled points to populate a vertex's local edge queue, avoiding the need for a nearest-neighbours structure. This reduces planning time in fully connected graphs. The planner is almost-surely asymptotically optimal, as it satisfies the conditions of containing an asymptotically optimal path and resolution-optimal graph-search. The probability of convergence to the optimum approaches one as the number of samples approaches infinity. In practice, FCIT* stores invalid edges locally and uses lookups for the cost-to-come and parent functions to reduce time per iteration.",
+      "raw": "Here is a concise summary of the text:\n\nFCIT* is a sampling-based planner that iterates over all sampled points to populate a vertex's local edge queue, avoiding the need for a nearest-neighbours structure. This reduces planning time in fully connected graphs. The planner is almost-surely asymptotically optimal, as it satisfies the conditions of containing an asymptotically optimal path and resolution-optimal graph-search. The probability of convergence to the optimum approaches one as the number of samples approaches infinity. In practice, FCIT* stores invalid edges locally and uses lookups for the cost-to-come and parent functions to reduce time per iteration.",
+      "prompt_tokens": 536,
+      "output_tokens": 131,
+      "seconds": 4.89
+    },
+    {
+      "text": "FCIT* was evaluated against OMPL and VAMP baselines on the MBM dataset, which consists of 7 difficult planning environments with 100 pregenerated problems. The planners were tested on a simulated 7-DoF Panda robotic arm and evaluated 5 times each to mitigate machine noise. FCIT* outperformed OMPL planners in terms of initial solution costs and times, especially on environments with highly constrained reaching problems. The experimental results showed that FCIT* finds initial solutions significantly faster and of higher quality than OMPL planners. The VAMP planners also performed well, but FCIT* was the best overall performer.",
+      "raw": "Here is a concise summary of the text:\n\nFCIT* was evaluated against OMPL and VAMP baselines on the MBM dataset, which consists of 7 difficult planning environments with 100 pregenerated problems. The planners were tested on a simulated 7-DoF Panda robotic arm and evaluated 5 times each to mitigate machine noise. FCIT* outperformed OMPL planners in terms of initial solution costs and times, especially on environments with highly constrained reaching problems. The experimental results showed that FCIT* finds initial solutions significantly faster and of higher quality than OMPL planners. The VAMP planners also performed well, but FCIT* was the best overall performer.",
+      "prompt_tokens": 629,
+      "output_tokens": 137,
+      "seconds": 5.33
+    },
+    {
+      "text": "FCIT* revises ASAO planning assumptions by leveraging computationally inexpensive local motion validation, allowing it to search a fully connected approximation without maintaining a nearest-neighbours structure. FCIT* outperforms all other tested ASAO planners, including VAMP and OMPL, on the difficult cage environment. It consistently finds better initial solutions in less time than VAMP BIT* and outperforms VAMP RRT* and OMPL RRT-Connect on most environments. FCIT* solves more problems than any other planner, except for the two RRT-Connect implementations, and outperforms OMPL ASAO planners on all environments. FCIT* also has an initial solution time within an order of magnitude of VAMP RRT-Connect on most environments, except for the cage environment.",
+      "raw": "Here is a concise summary of the text:\n\nFCIT* revises ASAO planning assumptions by leveraging computationally inexpensive local motion validation, allowing it to search a fully connected approximation without maintaining a nearest-neighbours structure. FCIT* outperforms all other tested ASAO planners, including VAMP and OMPL, on the difficult cage environment. It consistently finds better initial solutions in less time than VAMP BIT* and outperforms VAMP RRT* and OMPL RRT-Connect on most environments. FCIT* solves more problems than any other planner, except for the two RRT-Connect implementations, and outperforms OMPL ASAO planners on all environments. FCIT* also has an initial solution time within an order of magnitude of VAMP RRT-Connect on most environments, except for the cage environment.",
+      "prompt_tokens": 605,
+      "output_tokens": 169,
+      "seconds": 6.15
+    },
+    {
+      "text": "The introduction of VAMP poses a challenge in leveraging trivialized edge evaluation, which has been a focus of planning research. FCIT* is an initial answer to this question, and further research is needed. FCIT* leverages bidirectional search to build and search a fully connected graph, reducing the cost of edge evaluation and achieving better solutions in less time and with fewer samples. FCIT* demonstrates performance comparable to RRT-Connect, the fastest planner, on hundreds of problems across seven planning environments, outperforming other planners in finding initial solutions faster, of higher quality, and more consistently. FCIT* maintains ASAO guarantees and is available for implementation at https://robotic-esp.com/code/fcitstar/.",
+      "raw": "Here is a concise summary of the text:\n\nThe introduction of VAMP poses a challenge in leveraging trivialized edge evaluation, which has been a focus of planning research. FCIT* is an initial answer to this question, and further research is needed. FCIT* leverages bidirectional search to build and search a fully connected graph, reducing the cost of edge evaluation and achieving better solutions in less time and with fewer samples. FCIT* demonstrates performance comparable to RRT-Connect, the fastest planner, on hundreds of problems across seven planning environments, outperforming other planners in finding initial solutions faster, of higher quality, and more consistently. FCIT* maintains ASAO guarantees and is available for implementation at https://robotic-esp.com/code/fcitstar/.",
+      "prompt_tokens": 442,
+      "output_tokens": 155,
+      "seconds": 5.19
+    }
+  ],
+  "final_summary": "The document begins by discussing the challenges of planning low-cost motions for high-degree-of-freedom robots, particularly in the context of graph-based and sampling-based planners. It highlights the limitations of traditional planners, such as PRM and RRT, and introduces the concept of ASAO (Asymptotically Optimal) motion planning. The document then presents FCIT*, a new algorithm that extends BIT* by leveraging hardware-accelerated parallelized edge validation, allowing it to search a fully connected approximation without maintaining a nearest-neighbours structure. FCIT* is evaluated against various baselines, including OMPL and VAMP, on the MBM dataset, and consistently outperforms them in terms of initial solution costs and times, especially on environments with highly constrained reaching problems. The document concludes by highlighting FCIT*'s performance comparable to RRT-Connect, the fastest planner, on hundreds of problems across seven planning environments, and its potential to address the challenge of trivialized edge evaluation.",
+  "map_reduce_seconds": 64.4,
+  "rouge_map_reduce": {
+    "rouge1": 0.4795,
+    "rouge2": 0.1079,
+    "rougeL": 0.2397
+  },
+  "coverage_map_reduce": {
+    "summary_word_share_per_part": {
+      "beginning": 0.7417,
+      "middle": 0.6026,
+      "end": 0.8079
+    },
+    "sentences_attributed": {
+      "beginning": 2,
+      "middle": 1,
+      "end": 2
+    }
+  },
+  "facts_map_reduce": null,
+  "baseline_summary": "Planning low-cost motions for high-dimensional robots is a fundamental area of research in robotics. Graph-based planners, such as Dijkstra's algorithm and A*, require a priori discretization of the configuration space, which can be computationally expensive. Sampling-based motion planners, such as PRM and RRT, avoid this limitation by incrementally sampling the search space, but may require a user-defined connectivity metric for efficiency. Recent work has refined the bounds necessary for almost-sure connectivity, but using these bounds has practical tradeoffs. This paper presents FCIT*, an anytime ASAO planning algorithm that accelerates motion planning by searching a fully connected graph using SIMD parallelism and a distributed edge queue. FCIT* leverages the reduced cost of edge evaluations to build an approximation with maximum connectivity, removing the need for costly nearest-neighbours structures and improving convergence. The benefits of FCIT* are demonstrated on the MBM dataset, where it finds better solutions faster than all tested non-VAMP ASAO algorithms and solves more problems with better solutions than all tested VAMP ASAO algorithms.",
+  "baseline_seconds": 6.39,
+  "rouge_baseline": {
+    "rouge1": 0.5412,
+    "rouge2": 0.1953,
+    "rougeL": 0.3059
+  },
+  "coverage_baseline": {
+    "summary_word_share_per_part": {
+      "beginning": 0.9828,
+      "middle": 0.6552,
+      "end": 0.7989
+    },
+    "sentences_attributed": {
+      "beginning": 7,
+      "middle": 0,
+      "end": 0
+    }
+  },
+  "facts_baseline": null
+}

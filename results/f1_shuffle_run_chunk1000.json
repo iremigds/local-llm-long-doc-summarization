@@ -1,0 +1,16 @@
+{
+  "order": [
+    5,
+    1,
+    6,
+    4,
+    2,
+    3
+  ],
+  "final_summary": "FCIT*, a novel anytime ASAO planning algorithm, was evaluated on the MBM dataset, outperforming other planners, including VAMP and OMPL, on most environments. It leverages SIMD parallelism and a distributed edge queue to reduce edge evaluation costs, building a fully connected graph instead of limiting connections. FCIT* consistently finds faster initial solutions with additional guarantees, outperforming all tested OMPL ASAO planners. The algorithm uses a sorted open queue of edges and local queues at each vertex to reduce computational cost, avoiding the need for a nearest-neighbours structure. FCIT* is almost surely asymptotically optimal, satisfying the conditions for almost-sure asymptotic optimality. Its performance is comparable to VAMP's RRT-Connect on most environments, with better solutions in less time and with fewer samples. FCIT* is the first fully connected, informed, anytime almost-surely asymptotically optimal planner, offering a significant improvement over existing planners in motion planning for high-DoF robots.",
+  "rouge": {
+    "rouge1": 0.511,
+    "rouge2": 0.1714,
+    "rougeL": 0.183
+  }
+}
